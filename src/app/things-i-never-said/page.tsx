@@ -128,7 +128,7 @@ export default function ThingsINeverSaid() {
               </p>
 
               <p className="text-rose-500 font-bold text-2xl mt-2">
-                Shreya ❤️
+                Shruti&Shreya ❤️
               </p>
 
             </div>

@@ -127,7 +127,7 @@ export default function TrophyPage() {
         </p>
 
         <div className="mt-12 flex justify-between text-lg text-slate-600">
-          <span>Presented By: Shreya ❤️</span>
+          <span>Presented By: Shruti&Shreya ❤️</span>
           <span>Father's Day 2026</span>
         </div>
       </div>

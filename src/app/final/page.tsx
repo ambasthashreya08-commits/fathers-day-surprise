@@ -110,7 +110,7 @@ export default function FinalPage() {
 
 <p className="mt-6 text-white/80 text-lg">
   Made with love, just for you ❤️
-  From your kid Shreya!!
+  From your kids Shruti & Shreya!!
 </p>
 
 <a href="/">
