@@ -1,65 +1,138 @@
+import Link from "next/link";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#e8f3ff] via-[#f7fbff] to-[#eef9f0]">
+
+      {/* Floating Hearts */}
+      {[...Array(25)].map((_, i) => (
+        <div
+          key={i}
+          className="absolute text-3xl opacity-50 animate-pulse"
+          style={{
+            left: `${(i * 13) % 100}%`,
+            top: `${(i * 17) % 100}%`,
+          }}
+        >
+          ❤️
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      ))}
+
+      {/* Dotted Background */}
+      <div
+        className="absolute inset-0 opacity-30"
+        style={{
+          backgroundImage:
+            "radial-gradient(#b7c7dd 1px, transparent 1px)",
+          backgroundSize: "22px 22px",
+        }}
+      />
+
+      <div className="relative z-10 flex flex-col items-center px-6 pt-10">
+
+        {/* Heading */}
+        <h1 className="text-center text-[52px] font-serif font-bold text-slate-800 leading-tight">
+          a little something
+          <br />
+          for you
+        </h1>
+
+        {/* Subtitle */}
+        <p className="mt-4 text-[30px] italic text-sky-500">
+          happy father's day ✦
+        </p>
+
+        <p className="mt-3 text-lg text-slate-500 text-center">
+          A small journey made with love ❤️
+        </p>
+
+        {/* Cover Photo */}
+        <div className="mt-8">
+          <Image
+            src="/images/dad1.jpeg"
+            alt="Dad"
+            width={180}
+            height={180}
+            className="
+              rounded-full
+              object-cover
+              border-[8px]
+              border-white
+              shadow-2xl
+            "
+          />
         </div>
-      </main>
-    </div>
+
+        {/* Tap Hint */}
+        <p className="mt-8 text-2xl font-semibold text-rose-500 animate-bounce">
+          💌 Tap The Envelope 💌
+        </p>
+
+        {/* Envelope */}
+        <Link href="/letter">
+          <div className="mt-8 cursor-pointer hover:scale-105 transition-all duration-500">
+
+            <div className="relative w-[450px] h-[320px]">
+
+              {/* Glow */}
+              <div className="absolute inset-0 bg-pink-200 blur-3xl opacity-30 rounded-full" />
+
+              {/* Shadow */}
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[320px] h-8 bg-black/10 rounded-full blur-lg" />
+
+              {/* Envelope Body */}
+              <div className="absolute bottom-0 w-full h-[240px] bg-[#f8efe6] border-[4px] border-[#d8bfa8] rounded-[30px]" />
+
+              {/* Left Fold */}
+              <div
+                className="absolute bottom-0 left-0 w-1/2 h-[240px]"
+                style={{
+                  clipPath: "polygon(0 0,100% 50%,0 100%)",
+                  background: "#f1dfcf",
+                }}
+              />
+
+              {/* Right Fold */}
+              <div
+                className="absolute bottom-0 right-0 w-1/2 h-[240px]"
+                style={{
+                  clipPath: "polygon(100% 0,0 50%,100% 100%)",
+                  background: "#f1dfcf",
+                }}
+              />
+
+              {/* Top Flap */}
+              <div
+                className="absolute top-0 left-0 w-full h-[150px]"
+                style={{
+                  clipPath: "polygon(0 0,50% 100%,100% 0)",
+                  background: "#e5cbb4",
+                  borderTopLeftRadius: "25px",
+                  borderTopRightRadius: "25px",
+                }}
+              />
+
+              {/* Wax Seal */}
+              <div className="absolute left-1/2 top-[95px] -translate-x-1/2 w-20 h-20 rounded-full bg-gradient-to-br from-red-400 to-rose-700 border-4 border-red-300 shadow-xl flex items-center justify-center text-3xl font-bold text-white">
+                ❤️
+              </div>
+            </div>
+
+          </div>
+        </Link>
+
+        <p className="mt-8 text-xl text-slate-600">
+          Your surprise awaits inside ✨
+        </p>
+
+      </div>
+
+      {/* Floating Gift */}
+      <div className="fixed bottom-8 right-8 text-6xl animate-bounce">
+        🎁
+      </div>
+
+    </main>
   );
 }
